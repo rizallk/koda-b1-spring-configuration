@@ -1,0 +1,18 @@
+@baseUrl = http://localhost:9098/api/v1
+
+### Get all tickets
+GET {{baseUrl}}/tickets
+
+### Get ticket by id
+GET {{baseUrl}}/tickets/1
+
+### Add ticket
+POST {{baseUrl}}/tickets
+Content-Type: application/json
+
+{
+  "id": 4,
+  "eventName": "Konser Coldplay",
+  "price": 1500000,
+  "availableStock": 40
+}
