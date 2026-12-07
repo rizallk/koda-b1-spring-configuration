@@ -1,5 +1,6 @@
 package com.koda.kodaticket.repositories;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentMap;
 
@@ -13,5 +14,11 @@ public interface TicketRepository {
 
   ConcurrentMap<Long, Ticket> findAll();
 
+  List<Ticket> findAfter(long afterId, int limit);
+
   boolean insertIfAbsent(Ticket ticket);
+
+  Optional<Ticket> update(Ticket ticket);
+
+  boolean deleteById(long id);
 }

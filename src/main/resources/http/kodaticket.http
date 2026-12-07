@@ -1,6 +1,9 @@
 @baseUrl = http://localhost:9098/api/v1
 
 ### Get all tickets
+GET {{baseUrl}}/tickets/all
+
+### Get all tickets with pagination
 GET {{baseUrl}}/tickets
 
 ### Get ticket by id
@@ -11,8 +14,30 @@ POST {{baseUrl}}/tickets
 Content-Type: application/json
 
 {
-  "id": 4,
+  "id": 5,
   "eventName": "Konser Coldplay",
-  "price": 1500000,
-  "availableStock": 40
+  "price": 1,
+  "availableStock": 0
+}
+
+### Update ticket
+POST {{baseUrl}}/tickets
+Content-Type: application/json
+
+{
+  "id": 5,
+  "eventName": "Konser Coldplay",
+  "price": 1,
+  "availableStock": 0
+}
+
+### Delete ticket
+POST {{baseUrl}}/tickets
+Content-Type: application/json
+
+{
+  "id": 5,
+  "eventName": "Konser Coldplay",
+  "price": 1,
+  "availableStock": 0
 }
