@@ -51,12 +51,9 @@ public class TicketService {
     return new TicketPage(items, nextCursor);
   }
 
-  public boolean insertIfAbsent(Ticket ticket) {
+  public Ticket insertIfAbsent(Ticket ticket) {
     Objects.requireNonNull(ticket, "Ticket tidak boleh null");
 
-    if (ticket.id() <= 0) {
-      throw new IllegalArgumentException("Id harus positif");
-    }
     if (ticket.eventName() == null || ticket.eventName().isBlank()) {
       throw new IllegalArgumentException("Event name wajib diisi");
     }

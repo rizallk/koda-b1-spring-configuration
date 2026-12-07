@@ -13,5 +13,4 @@ public record UpdateTicketRequest(
     @NotNull(message = "Price wajib diisi") @DecimalMin(value = "0.0", inclusive = false, message = "Price harus lebih dari 0.0") BigDecimal price,
 
     @PositiveOrZero(message = "Stock tidak boleh negatif") int availableStock) {
-
 }

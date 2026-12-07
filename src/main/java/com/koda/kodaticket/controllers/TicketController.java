@@ -6,7 +6,6 @@ import java.util.Objects;
 import java.util.concurrent.ConcurrentMap;
 import java.util.stream.Collectors;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -73,19 +72,15 @@ public class TicketController {
   @PostMapping
   public ResponseEntity<TicketResponse> create(@Valid @RequestBody TicketRequest request) {
     Ticket ticket = request.toTicket();
-    boolean inserted = service.insertIfAbsent(ticket);
-
-    if (!inserted) {
-      return ResponseEntity.status(HttpStatus.CONFLICT).build();
-    }
+    Ticket createdTicket = service.insertIfAbsent(ticket);
 
     URI location = ServletUriComponentsBuilder
         .fromCurrentRequest()
         .path("/{id}")
-        .buildAndExpand(ticket.id())
+        .buildAndExpand(createdTicket.id())
         .toUri();
 
-    return ResponseEntity.created(location).body(TicketResponse.from(ticket));
+    return ResponseEntity.created(location).body(TicketResponse.from(createdTicket));
   }
 
   @PutMapping("/{id}")

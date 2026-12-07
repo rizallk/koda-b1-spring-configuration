@@ -47,10 +47,17 @@ public class InMemoryTicketRepository implements TicketRepository {
   }
 
   @Override
-  public boolean insertIfAbsent(Ticket ticket) {
+  public Ticket insertIfAbsent(Ticket ticket) {
     long id = lastId.incrementAndGet();
 
-    return tickets.putIfAbsent(id, ticket) == null;
+    Ticket savedTicket = new Ticket(
+        id,
+        ticket.eventName(),
+        ticket.price(),
+        ticket.availableStock());
+
+    tickets.putIfAbsent(id, savedTicket);
+    return savedTicket;
   }
 
   @Override

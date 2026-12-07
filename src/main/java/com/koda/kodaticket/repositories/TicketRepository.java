@@ -16,7 +16,7 @@ public interface TicketRepository {
 
   List<Ticket> findAfter(long afterId, int limit);
 
-  boolean insertIfAbsent(Ticket ticket);
+  Ticket insertIfAbsent(Ticket ticket);
 
   Optional<Ticket> update(Ticket ticket);
 

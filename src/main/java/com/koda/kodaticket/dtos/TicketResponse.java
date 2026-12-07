@@ -5,7 +5,7 @@ import java.math.BigDecimal;
 import com.koda.kodaticket.models.Ticket;
 
 public record TicketResponse(
-    long id,
+    Long id,
     String eventName,
     BigDecimal price,
     int availableStock) {
