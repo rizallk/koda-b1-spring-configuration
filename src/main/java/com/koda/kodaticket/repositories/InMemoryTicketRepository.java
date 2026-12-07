@@ -1,6 +1,5 @@
 package com.koda.kodaticket.repositories;
 
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -25,9 +24,36 @@ public class InMemoryTicketRepository implements TicketRepository {
 
   private final ConcurrentNavigableMap<Long, Ticket> tickets = new ConcurrentSkipListMap<>(
       Map.of(
-          1L, new Ticket(1L, "Konser Musik Nusantara", new BigDecimal("250000.00"), 100),
-          2L, new Ticket(2L, "Seminar Teknologi AI 2026", new BigDecimal("150000.00"), 50),
-          3L, new Ticket(3L, "Festival Kuliner Bandung", new BigDecimal("50000.00"), 300)));
+          1L, new Ticket(
+              1L,
+              "TKT-2026-001",
+              "Aplikasi crash saat upload foto profil",
+              "Setiap kali mengunggah file JPG di atas 2MB, aplikasi langsung force close.",
+              "Budi Santoso",
+              "BUG",
+              "HIGH",
+              "OPEN",
+              null),
+          2L, new Ticket(
+              2L,
+              "TKT-2026-002",
+              "Permintaan reset password akun admin",
+              "User lupa password dan email pemulihan tidak masuk ke inbox.",
+              "Siti Aminah",
+              "ACCOUNT",
+              "MEDIUM",
+              "IN_PROGRESS",
+              null),
+          3L, new Ticket(
+              3L,
+              "TKT-2026-003",
+              "Penambahan fitur export laporan ke PDF",
+              "Tim finance membutuhkan tombol export PDF pada halaman rekap bulanan.",
+              "Andi Wijaya",
+              "FEATURE_REQUEST",
+              "LOW",
+              "RESOLVED",
+              null)));
 
   private final AtomicLong lastId = new AtomicLong(tickets.lastKey());
 
@@ -46,18 +72,38 @@ public class InMemoryTicketRepository implements TicketRepository {
     return Optional.ofNullable(tickets.get(id));
   }
 
+  // Create
   @Override
-  public Ticket insertIfAbsent(Ticket ticket) {
+  public Ticket create(Ticket ticket) {
     long id = lastId.incrementAndGet();
 
     Ticket savedTicket = new Ticket(
         id,
-        ticket.eventName(),
-        ticket.price(),
-        ticket.availableStock());
+        ticket.ticketNumber(),
+        ticket.title(),
+        ticket.description(),
+        ticket.reporterName(),
+        ticket.category(),
+        ticket.priority(),
+        ticket.status(),
+        null);
 
     tickets.putIfAbsent(id, savedTicket);
     return savedTicket;
+  }
+
+  // Atomic Insert
+  @Override
+  public boolean insertIfAbsent(Ticket ticket) {
+    Objects.requireNonNull(ticket, "Ticket is required");
+
+    boolean inserted = tickets.putIfAbsent(ticket.id(), ticket) == null;
+
+    if (inserted) {
+      lastId.accumulateAndGet(ticket.id(), Math::max);
+    }
+
+    return inserted;
   }
 
   @Override

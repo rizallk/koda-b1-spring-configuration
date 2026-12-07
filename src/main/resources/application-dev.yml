@@ -1,0 +1,24 @@
+logging:
+  level:
+    root: info
+    '[com.koda.kodaticket]': DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,info
+
+kodaticket:
+  ticket:
+    max-page-size: 100
+
+springdoc:
+  api-docs:
+    enabled: true
+
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    doc-expansion: none

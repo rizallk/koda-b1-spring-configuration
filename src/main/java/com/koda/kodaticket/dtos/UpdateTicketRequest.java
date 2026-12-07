@@ -1,16 +1,19 @@
 package com.koda.kodaticket.dtos;
 
-import java.math.BigDecimal;
-
-import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.PositiveOrZero;
 
 public record UpdateTicketRequest(
-    @NotBlank(message = "Event name wajib diisi") String eventName,
+        @NotBlank(message = "Nomor tiket wajib diisi") String ticketNumber,
 
-    @NotNull(message = "Price wajib diisi") @DecimalMin(value = "0.0", inclusive = false, message = "Price harus lebih dari 0.0") BigDecimal price,
+        @NotBlank(message = "Judul tiket wajib diisi") String title,
 
-    @PositiveOrZero(message = "Stock tidak boleh negatif") int availableStock) {
+        String description,
+
+        @NotBlank(message = "Nama pelapor wajib diisi") String reporterName,
+
+        @NotBlank(message = "Category wajib diisi") String category,
+
+        @NotBlank(message = "Prioritas wajib diisi") String priority,
+
+        @NotBlank(message = "Status wajib diisi") String status) {
 }

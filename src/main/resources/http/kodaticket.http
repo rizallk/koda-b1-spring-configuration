@@ -4,7 +4,7 @@
 GET {{baseUrl}}/tickets/all
 
 ### Get all tickets with pagination
-GET {{baseUrl}}/tickets?afterId=1&limit=2
+GET {{baseUrl}}/tickets?afterId=0&size=2
 
 ### Get ticket by id
 GET {{baseUrl}}/tickets/1
@@ -14,9 +14,12 @@ POST {{baseUrl}}/tickets
 Content-Type: application/json
 
 {
-  "eventName": "Konser Coldplay",
-  "price": 1,
-  "availableStock": 0
+  "ticketNumber": "TKT-2026-001",
+  "title": "Aplikasi crash saat upload lampiran PDF",
+  "description": "Terjadi error 500 ketika ukuran file melebihi 5MB di halaman pengajuan.",
+  "reporterName": "Rizal Kadamong",
+  "category": "BUG",
+  "priority": "HIGH"
 }
 
 ### Update ticket
@@ -24,11 +27,14 @@ PUT {{baseUrl}}/tickets/1
 Content-Type: application/json
 
 {
-  "eventName": "Konser Dewa 19",
-  "price": 15000,
-  "availableStock": 45
+  "ticketNumber": "TKT-2026-001",
+  "title": "Aplikasi crash saat upload lampiran PDF",
+  "description": "Batas ukuran file sudah diperbaiki menjadi 10MB dan ditangani dengan validasi.",
+  "reporterName": "Rizal Kadamong",
+  "category": "BUG",
+  "priority": "HIGH",
+  "status": "IN_PROGRESS"
 }
 
 ### Delete ticket
 DELETE {{baseUrl}}/tickets/1
-Content-Type: application/json
