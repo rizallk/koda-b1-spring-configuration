@@ -32,9 +32,9 @@ kodaticket:
     export: 
       enabled: 0
 
-    storage:
-      root-directory: ${STORAGE_ROOT:./storage/products}
-      max-life-size-bytes: ${STORAGE_MAX_FILE_SIZE_BYTES:5242880}
+  storage:
+    root-directory: ${STORAGE_ROOT:./storage/tickets}
+    max-file-size-bytes: ${STORAGE_MAX_FILE_SIZE_BYTES:5242880}
 
 springdoc:
   api-docs:
