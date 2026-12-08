@@ -12,6 +12,8 @@ management:
 kodaticket:
   ticket:
     max-page-size: 100
+    export:
+      enabled: true
 
 springdoc:
   api-docs:

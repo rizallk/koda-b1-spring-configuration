@@ -8,10 +8,10 @@ import java.util.concurrent.ConcurrentMap;
 import org.springframework.stereotype.Service;
 
 import com.koda.kodaticket.config.TicketProperties;
-import com.koda.kodaticket.dtos.TicketPage;
+import com.koda.kodaticket.dtos.TicketDtos;
 import com.koda.kodaticket.exception.InvalidTicketRequestException;
 import com.koda.kodaticket.models.Ticket;
-import com.koda.kodaticket.repositories.TicketRepository;
+import com.koda.kodaticket.repositories.interfaces.TicketRepository;
 
 import lombok.RequiredArgsConstructor;
 
@@ -27,23 +27,23 @@ public class TicketService {
   }
 
   // Get all with pagination
-  public TicketPage findPage(long afterId, int size) {
-    if (afterId < 0) {
+  public TicketDtos.Page findPage(TicketDtos.FilterRequest filters) {
+    if (filters.afterId() < 0) {
       throw new InvalidTicketRequestException("afterId tidak boleh negatif");
     }
 
-    if (size < 1 || size > properties.maxPageSize()) {
+    if (filters.size() < 1 || filters.size() > properties.maxPageSize()) {
       throw new InvalidTicketRequestException("Page size must be between 1 and 100");
     }
 
-    List<Ticket> results = repository.findAfter(afterId, size + 1);
+    List<Ticket> results = repository.findAfter(filters.afterId(), filters.size() + 1);
 
-    boolean hasMore = results.size() > size;
-    List<Ticket> items = hasMore ? results.subList(0, size) : results;
+    boolean hasMore = results.size() > filters.size();
+    List<Ticket> items = hasMore ? results.subList(0, filters.size()) : results;
 
     Long nextCursor = hasMore ? items.getLast().id() : null;
 
-    return new TicketPage(items, nextCursor);
+    return new TicketDtos.Page(items, nextCursor);
   }
 
   public Ticket create(Ticket ticket) {

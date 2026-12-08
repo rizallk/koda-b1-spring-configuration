@@ -1,14 +1,11 @@
-package com.koda.kodaticket.repositories;
+package com.koda.kodaticket.repositories.interfaces;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentMap;
 
-import org.springframework.stereotype.Repository;
-
 import com.koda.kodaticket.models.Ticket;
 
-@Repository
 public interface TicketRepository {
   Optional<Ticket> findById(long id);
 

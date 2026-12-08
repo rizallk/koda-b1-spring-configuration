@@ -11,14 +11,17 @@ import java.util.concurrent.atomic.AtomicLong;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Repository;
 
 import com.koda.kodaticket.models.Ticket;
+import com.koda.kodaticket.repositories.interfaces.TicketRepository;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 
 @Repository
+@Primary
 public class InMemoryTicketRepository implements TicketRepository {
   private static final Logger log = LoggerFactory.getLogger(InMemoryTicketRepository.class);
 
@@ -131,6 +134,6 @@ public class InMemoryTicketRepository implements TicketRepository {
       throw new IllegalArgumentException("Invalid pegination parameter");
     }
 
-    return tickets.tailMap(afterId, false).values().stream().limit(5).toList();
+    return tickets.tailMap(afterId, false).values().stream().limit(limit).toList();
   }
 }

@@ -20,10 +20,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import com.koda.kodaticket.dtos.TicketPageResponse;
-import com.koda.kodaticket.dtos.TicketRequest;
-import com.koda.kodaticket.dtos.TicketResponse;
-import com.koda.kodaticket.dtos.UpdateTicketRequest;
+import com.koda.kodaticket.dtos.TicketDtos;
 import com.koda.kodaticket.exception.TicketRuleViolationException;
 import com.koda.kodaticket.models.Ticket;
 import com.koda.kodaticket.services.TicketService;
@@ -35,10 +32,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Positive;
-import jakarta.validation.constraints.PositiveOrZero;
 
 @Tag(name = "Ticket", description = "Ticket Management API")
 @RestController
@@ -57,34 +51,34 @@ public class TicketController {
       @ApiResponse(responseCode = "404", description = "Ticket not found", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
   })
   @GetMapping("/{id}")
-  public ResponseEntity<TicketResponse> findById(@PathVariable long id) {
+  public ResponseEntity<TicketDtos.Response> findById(@PathVariable long id) {
     if (id <= 0) {
       return ResponseEntity.badRequest().build();
     }
 
-    return ResponseEntity.of(service.findById(id).map(TicketResponse::from));
+    return ResponseEntity.of(service.findById(id).map(TicketDtos.Response::from));
   }
 
   @GetMapping("/all")
-  public ResponseEntity<ConcurrentMap<Long, TicketResponse>> findAll() {
-    ConcurrentMap<Long, TicketResponse> response = service.findAll().entrySet().stream()
-        .collect(Collectors.toConcurrentMap(Map.Entry::getKey, entry -> TicketResponse.from(entry.getValue())));
+  public ResponseEntity<ConcurrentMap<Long, TicketDtos.Response>> findAll() {
+    ConcurrentMap<Long, TicketDtos.Response> response = service.findAll().entrySet().stream()
+        .collect(Collectors.toConcurrentMap(Map.Entry::getKey, entry -> TicketDtos.Response.from(entry.getValue())));
 
     return ResponseEntity.ok(response);
   }
 
+  // Pagination
   @GetMapping
-  public ResponseEntity<TicketPageResponse> findPage(
-      @RequestParam(defaultValue = "0") @PositiveOrZero long afterId,
-      @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size) {
-    var page = service.findPage(afterId, size);
-    var response = TicketPageResponse.from(page);
+  public ResponseEntity<TicketDtos.PageResponse> findPage(
+      @RequestParam TicketDtos.FilterRequest filters) {
+    var page = service.findPage(filters);
+    var response = TicketDtos.PageResponse.from(page);
 
     return ResponseEntity.ok(response);
   }
 
   @PostMapping
-  public ResponseEntity<TicketResponse> create(@Valid @RequestBody TicketRequest request) {
+  public ResponseEntity<TicketDtos.Response> create(@Valid @RequestBody TicketDtos.Request request) {
     Ticket ticket = request.toTicket();
     Ticket createdTicket = service.create(ticket);
 
@@ -94,12 +88,12 @@ public class TicketController {
         .buildAndExpand(createdTicket.id())
         .toUri();
 
-    return ResponseEntity.created(location).body(TicketResponse.from(createdTicket));
+    return ResponseEntity.created(location).body(TicketDtos.Response.from(createdTicket));
   }
 
   @PutMapping("/{id}")
-  public ResponseEntity<TicketResponse> update(@PathVariable @Positive long id,
-      @Valid @RequestBody UpdateTicketRequest req) {
+  public ResponseEntity<TicketDtos.Response> update(@PathVariable @Positive long id,
+      @Valid @RequestBody TicketDtos.UpdateRequest req) {
     return ResponseEntity.of(
         service.update(
             id,
@@ -110,7 +104,7 @@ public class TicketController {
             req.category(),
             req.priority(),
             req.status())
-            .map(TicketResponse::from));
+            .map(TicketDtos.Response::from));
   }
 
   @DeleteMapping("/{id}")
